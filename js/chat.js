@@ -3,12 +3,16 @@
 'use strict';
 
 const chatBox = document.getElementById('chat');
+// CHAT_ON = false: no chat at all — you can't type, and messages (and typing dots) from others aren't shown.
+// (The CrazyGames version is built with it off; tophop.org has it on.)
+const CHAT_ON = true;
 const chat = { log: [], bubbles: {}, last: -99, vis: 0, drawnAt: 0 };   // log: recent messages; bubbles: latest message per computer (by id)
 // The log hides after CHAT_IDLE seconds with no chat activity (a message, or the chat box open) and comes back
 // while the mouse is over it
 const CHAT_IDLE = 5;
 
 function openChat() {
+  if (!CHAT_ON) return;
   for (const k in keys) keys[k] = false;     // your cube stops while you type
   chatBox.value = ''; chat.last = time;
   fitChatBox();
@@ -59,6 +63,7 @@ chatBox.addEventListener('blur', () => { chatBox.style.display = 'none'; });
 
 // A message from the server (including our own, echoed back)
 function onChat(m) {
+  if (!CHAT_ON) return;
   const R = net.room;
   const member = R && R.players.find(p => p.id === m.from);
   const name = member ? roomName(member) : 'Someone';
@@ -72,6 +77,7 @@ function onChat(m) {
 
 // Speech bubbles over each computer's first cube (room scene: camera at 0, so world = screen)
 function drawChatBubbles() {
+  if (!CHAT_ON) return;
   const R = net.room;
   if (!R) return;
   const myId = R.players[R.me] && R.players[R.me].id;
@@ -118,6 +124,7 @@ function drawTypingDots(cube) {
 // The last few messages, in the screen's bottom-left corner, just above the chat box. Hidden after a few
 // seconds without chat; hover the mouse there to see them again.
 function drawChatLog() {
+  if (!CHAT_ON) return;
   const px = VW / innerWidth;                    // (one screen pixel, in arena units: the box is placed in pixels)
   const x = -OX + 16 * px, bottom = H + OY - (16 + 48 + 12) * px;
   const n = chat.log.length;
