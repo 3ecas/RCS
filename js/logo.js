@@ -1,6 +1,6 @@
-// UpClub — The logo, in the game's own look: the letters U P C L U B built from thick rounded strokes, each
+// TopHop — The logo, in the game's own look: the letters T O P H O P built from thick rounded strokes, each
 // drawn like a cube (a soft pastel face inside a deep outline), standing on little platforms that climb like
-// stairs, with a cube hopping at the top. Plain canvas drawing, so it scales to any size.
+// stairs, with a cube hopping on the top one. Plain canvas drawing, so it scales to any size.
 'use strict';
 
 // The pastel pairs [soft, deep] the art style is built from
@@ -16,6 +16,23 @@ const SOFT = {
 // Letter paths, drawn on a grid of unit u: x = left edge of the letter's strokes, top / bot = stroke centres.
 // Each returns its width (to the next letter).
 const LOGO_LETTERS = {
+  T(c, x, top, bot, u) {
+    const w = 2.3 * u;
+    c.moveTo(x, top); c.lineTo(x + w, top);                               // bar
+    c.moveTo(x + w / 2, top); c.lineTo(x + w / 2, bot);                   // stem
+    return w;
+  },
+  O(c, x, top, bot, u) {
+    const R = (bot - top) / 2, rx = R * 0.88, cx = x + rx;
+    c.moveTo(cx + rx, top + R); c.ellipse(cx, top + R, rx, R, 0, 0, Math.PI * 2);
+    return 2 * rx;
+  },
+  H(c, x, top, bot, u) {
+    const w = 1.9 * u, mid = top + (bot - top) * 0.5;
+    c.moveTo(x, top); c.lineTo(x, bot); c.moveTo(x + w, top); c.lineTo(x + w, bot);
+    c.moveTo(x, mid); c.lineTo(x + w, mid);
+    return w;
+  },
   U(c, x, top, bot, u) {
     const r = 1.05 * u;
     c.moveTo(x, top); c.lineTo(x, bot - r);
@@ -48,14 +65,14 @@ const LOGO_LETTERS = {
   },
 };
 // (the portals' rainbow, in the style's pastel pairs, left to right)
-const LOGO_WORD = [['U', SOFT.rose], ['P', SOFT.apricot], ['C', SOFT.butter], ['L', SOFT.mint], ['U', SOFT.sky], ['B', SOFT.lilac]];
+const LOGO_WORD = [['T', SOFT.rose], ['O', SOFT.apricot], ['P', SOFT.butter], ['H', SOFT.mint], ['O', SOFT.sky], ['P', SOFT.lilac]];
 
 // Draw the logo centred on cx with its lowest step's top at baseY. u = size unit (the strokes are u thick).
 // t = time in seconds (the cube hops, the shapes drift; pass 0 for a still image). opts.cube = the cube's
 // colours [soft, deep]; opts.noShapes leaves out the rising shapes.
 // The look is the game's own: each letter is drawn like a cube — a soft face inside a deep outline — and stands
 // on its own little platform (white, lilac outline, like the start scene's), the platforms climbing like stairs
-// from left to right. At the top, a cube hops on the B.
+// from left to right. At the top, a cube hops on the last P.
 function drawLogoArt(c, cx, baseY, u, t = 0, opts = {}) {
   const letters = LOGO_WORD;
   const edge = 0.26 * u, gap = u + 2 * edge + 0.16 * u, H = 5 * u, step = 0.5 * u;   // edge: the outline, like a cube's
@@ -103,7 +120,7 @@ function drawLogoArt(c, cx, baseY, u, t = 0, opts = {}) {
     c.translate(-0.12 * u, 0.02 * u); path(); c.stroke(); c.restore();
     c.globalAlpha = base;
   });
-  // The cube, hopping on top of the B (the last, highest letter) — a squash as it lands, a stretch as it leaves
+  // The cube, hopping on top of the last P (the highest letter) — a squash as it lands, a stretch as it leaves
   const k = letters.length - 1, cs = 1.8 * u;
   const ph2 = (t * 1.4) % 1, hop = Math.sin(ph2 * Math.PI), land = Math.max(0, 1 - ph2 / 0.12) + Math.max(0, (ph2 - 0.9) / 0.1);
   const sy = 1 - 0.18 * land + 0.08 * hop, sx = 1 / sy;

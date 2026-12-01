@@ -1,4 +1,4 @@
-// UpClub — Chat in the online room: press Enter to type, Enter again to send (Esc cancels).
+// TopHop — Chat in the online room: press Enter to type, Enter again to send (Esc cancels).
 // Messages show as a speech bubble over the sender's cube and in a short log in the corner.
 'use strict';
 

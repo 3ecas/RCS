@@ -1,4 +1,4 @@
-// UpClub — The wardrobe and the portals. Every way in or out is a portal on the floor: stand in one for a
+// TopHop — The wardrobe and the portals. Every way in or out is a portal on the floor: stand in one for a
 // second (DOOR_HOLD) and you go through. The wardrobe is a little room behind the shirt portal in the start
 // scene (and in the online room). Inside are the COLOUR / FACE / HAT / PATTERN platforms — each landing
 // switches that part of your cube — and a big mirror showing your cube(s). Leave through EXIT (or Esc);

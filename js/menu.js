@@ -1,4 +1,4 @@
-// UpClub — Buttons: the stop (pause) menu, the online room and the end screens, plus the corner icons.
+// TopHop — Buttons: the stop (pause) menu, the online room and the end screens, plus the corner icons.
 // The start menu itself is a playable scene (js/lobby.js).
 'use strict';
 

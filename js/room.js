@@ -1,4 +1,4 @@
-// UpClub — The online room: a small scene where everyone in the room walks around together.
+// TopHop — The online room: a small scene where everyone in the room walks around together.
 // Every computer's cubes are shown (yours full colour, the others softer). A computer is ready when all
 // its cubes stand on the START platform; when every computer in the room is ready, the server starts
 // the race. After a race everyone comes back here.

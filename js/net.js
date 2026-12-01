@@ -1,4 +1,4 @@
-// UpClub — Online play: talking to the matchmaking server and syncing the other player.
+// TopHop — Online play: talking to the matchmaking server and syncing the other player.
 'use strict';
 
 // Where the online server lives. When the game is opened from the Render server itself (or a test

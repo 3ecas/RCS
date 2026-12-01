@@ -1,4 +1,4 @@
-// UpClub — Shuriken: a spinning blade patrolling left and right in the air you jump through above a platform,
+// TopHop — Shuriken: a spinning blade patrolling left and right in the air you jump through above a platform,
 // from just past one end of it to just past the other (so it always crosses your way up).
 'use strict';
 

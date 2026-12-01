@@ -1,4 +1,4 @@
-// UpClub — Spikes: a row of little rose spikes on part of a platform (at most 45% of it, so there's always room
+// TopHop — Spikes: a row of little rose spikes on part of a platform (at most 45% of it, so there's always room
 // to land). Placed from the platforms: mostly on the end you arrive at from the step before, now and then the
 // far end.
 'use strict';

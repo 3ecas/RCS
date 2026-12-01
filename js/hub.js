@@ -1,4 +1,4 @@
-// UpClub — The online hub: where the ONLINE portal in the start scene leads. A small scene of portals (no
+// TopHop — The online hub: where the ONLINE portal in the start scene leads. A small scene of portals (no
 // server connection yet): the wardrobe in the left corner, FIND MATCH (into a public lobby, with the START
 // platform), PRIVATE (a room password, then a private lobby) and EXIT in the right corner (back to the start
 // scene). Leaving a lobby (its EXIT, LEAVE or Esc) brings you back here.

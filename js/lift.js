@@ -1,4 +1,4 @@
-// UpClub — The lift from the online room up into the race.
+// TopHop — The lift from the online room up into the race.
 // When the race starts while you're in the room, the race tower is built straight above the room: its floor
 // is the room's ceiling, with a START-shaped hole in it. The START platform rises on a piston with everyone
 // who was standing on it, the camera following, until it slots into the hole, flush with the floor. That's

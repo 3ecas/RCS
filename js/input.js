@@ -1,4 +1,4 @@
-// UpClub — Keyboard and mouse input.
+// TopHop — Keyboard and mouse input.
 'use strict';
 
 const keys = {}, pressed = {};

@@ -1,4 +1,4 @@
-// UpClub — How a cube looks: its colour, face, hat and body pattern (picked on the wardrobe platforms in
+// TopHop — How a cube looks: its colour, face, hat and body pattern (picked on the wardrobe platforms in
 // the start scene). drawCubeArt draws any cube: players in the world and the small cubes on menus.
 'use strict';
 

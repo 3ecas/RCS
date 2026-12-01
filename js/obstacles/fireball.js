@@ -1,4 +1,4 @@
-// UpClub — Fireballs (fire region): a warning blinks at the top of the screen, then a fireball drops. They're
+// TopHop — Fireballs (fire region): a warning blinks at the top of the screen, then a fireball drops. They're
 // aimed at the platforms coming up — the ones you're about to climb onto. Online, only Player 1's computer
 // decides them and tells the others where (relay 'f').
 'use strict';

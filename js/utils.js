@@ -1,4 +1,4 @@
-// UpClub — Small maths and colour helpers.
+// TopHop — Small maths and colour helpers.
 'use strict';
 
 const rand = (a, b) => a + Math.random() * (b - a);

@@ -1,4 +1,4 @@
-// UpClub — The game rules: update loop, player movement, hazards and deaths.
+// TopHop — The game rules: update loop, player movement, hazards and deaths.
 'use strict';
 
 let runRecord = null;   // { t } once this run has beaten your best height (see the height update below)

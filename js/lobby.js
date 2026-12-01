@@ -1,4 +1,4 @@
-// UpClub — The start scene (lobby). It's the bottom of the tower and you can already play in it:
+// TopHop — The start scene (lobby). It's the bottom of the tower and you can already play in it:
 // - just climb. Once you're near the top of the screen the game starts, scrolling up this same tower (the
 //   first stair, a plain platform, is where the climb begins): solo, or co-op with two players (the scene
 //   stays the same when player 2 joins)
