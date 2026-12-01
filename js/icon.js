@@ -1,5 +1,5 @@
-// TopHop — The game's icon: a rounded square with TOP over HOP in chunky rounded letters (pastel faces, ink
-// outline), the O of HOP being the game's own cube, hopping. Used in the start scene, and exported as the
+// TopHop — The game's icon: a rounded square with TOP over HOP in chunky rounded letters (bright colour
+// fills, ink outline), the O of HOP being the game's own cube, hopping. Used in the start scene, and exported as the
 // browser tab icon (icons/). Plain canvas drawing at any size.
 'use strict';
 
@@ -18,13 +18,7 @@ function drawAppIcon(c, x, y, S, t = 0) {
   const bg = c.createLinearGradient(0, 0, 0, S);
   bg.addColorStop(0, '#fffaf7'); bg.addColorStop(1, '#f4ecff');
   c.fillStyle = bg; c.beginPath(); c.roundRect(36 * u, 36 * u, S - 72 * u, S - 72 * u, R - 34 * u); c.fill();
-  // a few small shapes drifting up the background
-  for (const [sx, sy, kind, col, r] of [[96, 120, 'dot', '#a8d4f5', 11], [420, 104, 'tri', '#f7a8c4', 13], [436, 300, 'ring', '#c8b6f2', 14],
-                                        [80, 300, 'plus', '#a8e6cf', 13], [250, 70, 'sq', '#ffe7a0', 10]]) {
-    c.globalAlpha = 0.9; drawShape(c, kind, sx * u, (sy - (t * 14) % 6) * u, r * u, col, t * 0.5 + sx);
-  }
-  c.globalAlpha = 1;
-  // the letters: pastel faces, ink outlines, a soft drop under them
+  // the letters: filled with the cubes' bright colours, ink outlines, a soft drop under them
   const size = 172 * u;
   c.font = `700 ${size}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
   c.lineJoin = 'round';
@@ -41,13 +35,13 @@ function drawAppIcon(c, x, y, S, t = 0) {
         }
         // a little shine near the top of each letter
         c.save(); c.beginPath(); c.rect(cx - ws[k], baseY - size * 0.72, ws[k] * 2, size * 0.1); c.clip();
-        c.globalAlpha = 0.5; c.fillStyle = '#ffffff'; c.fillText(ch, cx, baseY); c.restore();
+        c.globalAlpha = 0.3; c.fillStyle = '#ffffff'; c.fillText(ch, cx, baseY); c.restore();
       }
       lx += ws[k] + gap;
     });
   };
-  word([['T', '#f7a8c4'], ['O', '#ffc7a1'], ['P', '#ffe7a0']], 236 * u);
-  word([['H', '#a8e6cf'], ['cube'], ['P', '#c8b6f2']], 420 * u);
+  word([['T', '#ff5a4e'], ['O', '#ff9a1f'], ['P', '#ffd60a']], 236 * u);
+  word([['H', '#1fcf7a'], ['cube'], ['P', '#3d8bff']], 420 * u);
   c.restore();
 }
 
