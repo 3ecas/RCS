@@ -1,4 +1,4 @@
-// TopHop — The style's pastel pairs and small shapes, and the start scene's logo (the game's icon, js/icon.js).
+// TopHop — The style's pastel pairs and small shapes, and the best height on the start scene's floor.
 'use strict';
 
 // The pastel pairs [soft, deep] the art style is built from
@@ -25,19 +25,7 @@ function drawShape(c, kind, x, y, r, col, rot = 0) {
   c.restore();
 }
 
-// The start scene's logo: the game's icon (js/icon.js), small, set into the middle of the floor between the two
-// players' keys, with the best height under it — nothing in the tower can ever cover it there. Drawn once into a
-// picture at the screen's resolution and then copied (the icon has text and gradients)
-let floorIconPic = null;
+// The start scene's floor, in the middle between the two players' keys: your best height (no logo there)
 function drawFloorLogo() {
-  const S = 92, k = Math.max(1, Math.round(ctx.getTransform().a * 2) / 2), key = S * k + '|' + Math.floor(time * 30);
-  if (!floorIconPic || floorIconPic.key !== key) {
-    if (!floorIconPic || floorIconPic.k !== k) { floorIconPic = document.createElement('canvas'); floorIconPic.width = floorIconPic.height = Math.ceil(S * k); floorIconPic.k = k; }
-    const g = floorIconPic.getContext('2d');
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, floorIconPic.width, floorIconPic.height);
-    g.scale(k, k); drawAppIcon(g, 0, 0, S, time);
-    floorIconPic.key = key;
-  }
-  ctx.drawImage(floorIconPic, W / 2 - S / 2, GROUND_Y + 14, S, S);
-  if (best > 0) text('BEST ' + best + ' m', W / 2, GROUND_Y + 128, 13, PAL.inkSoft, 'center', 800);
+  if (best > 0) text('BEST ' + best + ' m', W / 2, GROUND_Y + 82, 16, PAL.inkSoft, 'center', 800);
 }

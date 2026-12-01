@@ -107,7 +107,12 @@ function warpOf(p) {
 const holdOf = id => clamp((doorHold[id] || 0) / DOOR_HOLD, 0, 1);
 
 // Start scene / online room: anyone standing in the wardrobe portal for a second takes everyone inside
+// WARDROBE_ON = false: the wardrobe is "coming soon" — its door is there, grey and shut (no portal), and everyone
+// gets a random colour instead (js/state.js). All the wardrobe's code stays; set it to true to open it again.
+const WARDROBE_ON = false;
+if (!WARDROBE_ON) randomColors();   // (js/state.js: a random colour for each player, every visit)
 function checkWardrobeDoor(dt) {
+  if (!WARDROBE_ON) return;
   if (holdDoor('wardrobe', sceneDoorX(), dt)) startDoor(true);
 }
 // Start scene: the ONLINE portal, on the floor by the right wall
@@ -264,10 +269,29 @@ function drawDoor(cx, floorY, label, hold, open = 0) {
 
 // The wardrobe door in the start scene / the online room (drawn behind the cubes)
 function drawLobbyDoor() {
-  drawDoor(sceneDoorX(), GROUND_Y, '', holdOf('wardrobe'), doorOpen(true));
+  if (WARDROBE_ON) drawDoor(sceneDoorX(), GROUND_Y, '', holdOf('wardrobe'), doorOpen(true));
+  else drawClosedDoor(sceneDoorX(), GROUND_Y);
   if (state === 'room') drawRoomExit();
   else if (state === 'hub') drawHubPortals();   // FIND MATCH, PRIVATE, EXIT (js/hub.js)
   else drawDoor(ONLINE_X(), GROUND_Y, 'ONLINE', holdOf('online'), 0);
+}
+
+// The wardrobe while it's "coming soon": the same doorway, all in grey and shut (no portal swirling in it),
+// with its shirt sign greyed out and COMING SOON above it
+function drawClosedDoor(cx, floorY) {
+  const x = cx - DOOR_W / 2, y = floorY - DOOR_H, r = 7;
+  const arch = (dx, dy, w, h, rr) => { ctx.beginPath(); ctx.roundRect(dx, dy, w, h, [rr, rr, 0, 0]); };
+  ctx.fillStyle = '#b9b3c6'; arch(x - EDGE, y - EDGE, DOOR_W + 2 * EDGE, DOOR_H + EDGE, r + EDGE); ctx.fill();
+  ctx.fillStyle = '#e4e0eb'; arch(x, y, DOOR_W, DOOR_H, r); ctx.fill();
+  ctx.fillStyle = '#d3cede';                     // two panels, like a closed door
+  ctx.beginPath(); ctx.roundRect(x + 8, y + 9, DOOR_W - 16, DOOR_H * 0.36, 4); ctx.roundRect(x + 8, y + DOOR_H * 0.52, DOOR_W - 16, DOOR_H * 0.4, 4); ctx.fill();
+  ctx.save(); ctx.globalAlpha *= 0.45; ctx.filter = 'grayscale(1)'; drawShirt(cx, y - 22); ctx.restore();
+  ctx.save();
+  ctx.font = `900 11px ${FONT}`; ctx.textAlign = 'center'; if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
+  const label = 'COMING SOON', half = ctx.measureText(label).width / 2 + 4, lx = clamp(cx, WALL + 6 + half, W - WALL - 6 - half);
+  ctx.lineJoin = 'round'; ctx.lineWidth = 3.5; ctx.strokeStyle = '#ffffff'; ctx.strokeText(label, lx, y - 44);
+  ctx.fillStyle = '#9b95aa'; ctx.fillText(label, lx, y - 44);
+  ctx.restore();
 }
 
 // The online room's way out: an EXIT portal by the right wall (the wardrobe is on the left). Press down at it to leave online play

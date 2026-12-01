@@ -19,6 +19,15 @@ try {
   if (l2) p2Look = cleanLook(l2);
 } catch (e) {}
 if (p2Color === myColor) p2Color = (myColor + 3) % COLORS.length;
+// While the wardrobe is "coming soon" (WARDROBE_ON in js/wardrobe.js): every visit, each player gets a random
+// colour — the two players on one computer always different ones — and the plain look
+function randomColors() {
+  const pick = COLORS.map((_, i) => i).filter(i => COLORS[i].name !== 'Charcoal');   // (all but the near-black one)
+  myColor = pick[Math.floor(Math.random() * pick.length)];
+  const rest = pick.filter(i => i !== myColor);
+  p2Color = rest[Math.floor(Math.random() * rest.length)];
+  myLook = { f: 0, h: 0, p: 0 }; p2Look = { f: 0, h: 0, p: 0 };
+}
 function saveColor() {
   try { localStorage.setItem('tophop.color', String(myColor)); localStorage.setItem('tophop.color2', String(p2Color)); } catch (e) {}
 }
