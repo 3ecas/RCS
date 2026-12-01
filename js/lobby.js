@@ -18,7 +18,7 @@ const MENU_LABEL = { solo: 'SOLO', coop: 'CO-OP', race: 'RACE', multi: 'ONLINE' 
 const isMode = p => p.menu && MENU_LABEL[p.menu];
 // Until a game has been started once on this computer, little arrows point at the mode platforms
 let tutDone = false;
-try { tutDone = localStorage.getItem('rcs.tut') === '1'; } catch (e) {}
+try { tutDone = localStorage.getItem('tophop.tut') === '1'; } catch (e) {}
 
 const LOBBY_LEFT = WALL + 100;   // the mode row starts right of the wardrobe door
 const WEAR = ['colour', 'face', 'hat', 'pattern'];
@@ -99,7 +99,7 @@ function updateLobby(dt) {
 
 function chooseMode(menu, code = '') {
   lobby.on = null; lobby.holdT = 0;
-  if (!tutDone) { tutDone = true; try { localStorage.setItem('rcs.tut', '1'); } catch (e) {} }
+  if (!tutDone) { tutDone = true; try { localStorage.setItem('tophop.tut', '1'); } catch (e) {} }
   // online (one cube per computer): the circle closes on your cube, then the 'Connecting' screen
   // (private: the same, into the room for that password — js/private.js)
   // ONLINE: into the online hub (js/hub.js) — the circle closes on your cube and opens on it there

@@ -94,7 +94,7 @@ The scripts are plain `<script>` files (not modules) so the game also runs when 
 
 ## Deploy on Render
 1. Push this repository to GitHub (`main` branch).
-2. In Render choose **New → Blueprint**, pick the **RCS** repository, leave Blueprint Path as `render.yaml`, and click **Apply**.
+2. In Render choose **New → Blueprint**, pick the game's repository, leave Blueprint Path as `render.yaml`, and click **Apply**.
 3. Open the address Render shows. The live server is `https://rcs-d5wp.onrender.com`; if that ever changes, put the new address in `SERVER_URL` in `js/net.js` (as `wss://…/ws`) so GitHub Pages and local copies connect to it.
 
 Every push to `main` redeploys automatically. Free Render services fall asleep after ~15 minutes without visitors; the first connection then takes up to a minute (the game shows "Connecting to the server…").

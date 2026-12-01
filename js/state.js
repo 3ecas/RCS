@@ -2,30 +2,30 @@
 'use strict';
 
 let best = 0, totalGems = 0;   // totalGems: every gem this computer has ever picked up (unlocks wardrobe items)
-try { best = parseInt(localStorage.getItem('towerduo.best') || '0', 10) || 0; } catch (e) {}
-function saveBest() { try { localStorage.setItem('towerduo.best', String(best)); } catch (e) {} }
-try { totalGems = parseInt(localStorage.getItem('rcs.gems') || '0', 10) || 0; } catch (e) {}
-function saveGems() { try { localStorage.setItem('rcs.gems', String(totalGems)); } catch (e) {} }
+try { best = parseInt(localStorage.getItem('tophop.best') || '0', 10) || 0; } catch (e) {}
+function saveBest() { try { localStorage.setItem('tophop.best', String(best)); } catch (e) {} }
+try { totalGems = parseInt(localStorage.getItem('tophop.gems') || '0', 10) || 0; } catch (e) {}
+function saveGems() { try { localStorage.setItem('tophop.gems', String(totalGems)); } catch (e) {} }
 
 // Cube colour and look (face, hat, pattern) for player 1 and player 2, picked on the wardrobe platforms
 // in the start scene and remembered by the browser
 let myColor = 0, p2Color = 7, myLook = { f: 0, h: 0, p: 0 }, p2Look = { f: 1, h: 0, p: 0 };
 try {
-  const c1 = parseInt(localStorage.getItem('rcs.color'), 10), c2 = parseInt(localStorage.getItem('rcs.color2'), 10);
+  const c1 = parseInt(localStorage.getItem('tophop.color'), 10), c2 = parseInt(localStorage.getItem('tophop.color2'), 10);
   if (c1 >= 0 && c1 < COLORS.length) myColor = c1;
   if (c2 >= 0 && c2 < COLORS.length) p2Color = c2;
-  const l1 = JSON.parse(localStorage.getItem('rcs.look') || 'null'), l2 = JSON.parse(localStorage.getItem('rcs.look2') || 'null');
+  const l1 = JSON.parse(localStorage.getItem('tophop.look') || 'null'), l2 = JSON.parse(localStorage.getItem('tophop.look2') || 'null');
   if (l1) myLook = cleanLook(l1);
   if (l2) p2Look = cleanLook(l2);
 } catch (e) {}
 if (p2Color === myColor) p2Color = (myColor + 3) % COLORS.length;
 function saveColor() {
-  try { localStorage.setItem('rcs.color', String(myColor)); localStorage.setItem('rcs.color2', String(p2Color)); } catch (e) {}
+  try { localStorage.setItem('tophop.color', String(myColor)); localStorage.setItem('tophop.color2', String(p2Color)); } catch (e) {}
 }
 const localColor = n => n === 0 ? myColor : p2Color;
 const localLook = n => n === 0 ? myLook : p2Look;
 function saveLook() {
-  try { localStorage.setItem('rcs.look', JSON.stringify(myLook)); localStorage.setItem('rcs.look2', JSON.stringify(p2Look)); } catch (e) {}
+  try { localStorage.setItem('tophop.look', JSON.stringify(myLook)); localStorage.setItem('tophop.look2', JSON.stringify(p2Look)); } catch (e) {}
 }
 // A look from storage or another computer: whole numbers within range
 function cleanLook(l) {

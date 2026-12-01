@@ -1,6 +1,18 @@
 // TopHop — Small maths and colour helpers.
 'use strict';
 
+// Saved settings live under 'tophop.' names. Copies from the game's older names (before it was called TopHop) are
+// moved over once, so nobody loses their best height, cube or settings.
+try {
+  const old = { 'towerduo.best': 'tophop.best' };
+  for (const k of ['color', 'color2', 'look', 'look2', 'gems', 'muted', 'tut', 'song7']) old['rcs.' + k] = 'tophop.' + k;
+  for (const [from, to] of Object.entries(old)) {
+    const v = localStorage.getItem(from);
+    if (v !== null && localStorage.getItem(to) === null) localStorage.setItem(to, v);
+    if (v !== null) localStorage.removeItem(from);
+  }
+} catch (e) {}
+
 const rand = (a, b) => a + Math.random() * (b - a);
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;

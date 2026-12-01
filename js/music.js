@@ -225,10 +225,10 @@ function musicStep(s, t, I, name = 'game') { playStep(specOf(name), name, s, t, 
 const songBpm = (name, I) => specOf(name).bpm(I);
 // Each run plays the next game song (remembered, so it carries on from where you left off)
 function nextGameSong() {
-  let k = 0; try { k = (parseInt(localStorage.getItem('rcs.song7') || '-1', 10) + 1) % GAME_SONGS.length; } catch (e) {}
+  let k = 0; try { k = (parseInt(localStorage.getItem('tophop.song7') || '-1', 10) + 1) % GAME_SONGS.length; } catch (e) {}
   if (!(k >= 0)) k = 0;
   music.gameIdx = k;
-  try { localStorage.setItem('rcs.song7', String(k)); } catch (e) {}
+  try { localStorage.setItem('tophop.song7', String(k)); } catch (e) {}
 }
 
 const TRACKS = ['lobby', 'over', 'win', 'game'];
