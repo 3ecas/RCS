@@ -3,6 +3,7 @@
 
 let runRecord = null;   // { t } once this run has beaten your best height (see the height update below)
 function update(dt) {
+  if (adPlaying) { for (const k in pressed) delete pressed[k]; ui.click = null; return; }   // an ad is showing (js/ads.js): everything waits
   if (runRecord) runRecord.t += dt;
   if (screenWipe && (screenWipe.t += dt) > 0.8) screenWipe = null;   // the end-screen transition (js/menu.js)
   if (lobbyFade > 0 && (lobbyFade += dt) > LOBBY_FADE) lobbyFade = 0;   // the lobby fading away (js/lobby.js)

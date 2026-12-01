@@ -118,3 +118,8 @@ Open <http://localhost:8791> in two or more browser windows, stand on ONLINE in 
 The walls and floor are drawn once into off-screen pictures/patterns and copied each frame; the background
 gradient only covers the inside of the tower; text uses a cheap outline instead of a blurred shadow; the canvas
 never uses more pixels than a 2560×1440 screen; background shapes that have scrolled away are thrown out.
+
+## Ads (Google AdSense, H5 Games Ads)
+
+`js/ads.js` uses Google's ad system for web games (the Ad Placement API: `adBreak` / `adConfig`). Ads only play at a natural break — after a solo or co-op game ends, when you press PLAY AGAIN or MENU — never during a run and never online. While an ad plays the game waits and its sound pauses. It's **off** until `ADS_CLIENT` in `js/ads.js` is set to the AdSense publisher id (`ca-pub-…`) after AdSense approves tophop.org; `ADS_TEST = true` shows Google's test ads to check the placement first. Once approved, also add `ads.txt` at the top of the repository with the line AdSense gives you. The privacy policy is `privacy.html` (contact: info@tophop.org); the consent message for European players is switched on in AdSense under **Privacy & messaging**.
+

@@ -31,8 +31,9 @@ const path = require('path');
 
 const PORT = Number(process.argv[2] || process.env.PORT || 10000);
 const ROOT = path.join(__dirname, '..');                 // the game's files
-const PUBLIC_DIRS = ['css', 'js', 'fonts'];               // folders browsers may load from
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2' };
+const PUBLIC_DIRS = ['css', 'js', 'fonts', 'icons'];      // folders browsers may load from
+const ROOT_FILES = ['privacy.html', 'robots.txt', 'sitemap.xml', 'ads.txt'];   // and these files at the top
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
 const MAX_FRAME = 64 * 1024;
 
 // ---------- HTTP: the game files + health check ----------
@@ -49,7 +50,8 @@ const server = http.createServer((req, res) => {
   try { url = decodeURIComponent((req.url || '/').split('?')[0]); } catch (e) { url = '/'; }
   if (url === '/health') { res.writeHead(200, { 'Content-Type': 'text/plain' }); res.end('ok'); return; }
   if (url === '/' || url === '/index.html') return sendFile(res, path.join(ROOT, 'index.html'));
-  // Only files inside css/, js/ and fonts/ with a known type — never the server code or anything else
+  if (ROOT_FILES.includes(url.slice(1))) return sendFile(res, path.join(ROOT, url.slice(1)));
+  // Only files inside css/, js/, fonts/ and icons/ with a known type — never the server code or anything else
   const file = path.normalize(path.join(ROOT, url));
   const inPublic = PUBLIC_DIRS.some(d => file.startsWith(path.join(ROOT, d) + path.sep));
   if (inPublic && TYPES[path.extname(file)]) return sendFile(res, file);

@@ -126,9 +126,10 @@ function activate(id) {
     case 'menu':
       if (net.status === 'playing') leaveOnline();
       else if (state === 'paused') startIris(0.35, myCubeOnScreen(), myCubeOnScreen, () => { if (state === 'paused') toMenu(); });   // (a circle out of the paused game into the start scene)
+      else if (state === 'over' && mode !== 'versus') adBreakThen('game-over-menu', toMenu);   // (an ad may play first: js/ads.js)
       else toMenu();
       break;
-    case 'again': startGame(); break;
+    case 'again': if (state === 'over' && mode !== 'versus') adBreakThen('play-again', startGame); else startGame(); break;
   }
 }
 
