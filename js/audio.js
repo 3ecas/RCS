@@ -8,6 +8,12 @@ function toggleMute() {
   muted = !muted;
   try { localStorage.setItem('tophop.muted', muted ? '1' : '0'); } catch (e) {}
 }
+// The tab hidden (switched tabs, minimised, a portal's overlay): all sound stops; it comes back with the tab
+document.addEventListener('visibilitychange', () => {
+  if (!actx) return;
+  if (document.hidden) actx.suspend().catch(() => {});
+  else if (!muted && !(typeof adPlaying !== 'undefined' && adPlaying)) actx.resume().catch(() => {});
+});
 function audioInit() {
   if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
   if (actx && actx.state === 'suspended') actx.resume().catch(() => {});
