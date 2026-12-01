@@ -276,15 +276,13 @@ function drawLobbyDoor() {
   else drawDoor(ONLINE_X(), GROUND_Y, 'ONLINE', holdOf('online'), 0);
 }
 
-// The wardrobe while it's "coming soon": the same doorway, all in grey and shut (no portal swirling in it),
+// The wardrobe while it's "coming soon": the same doorway, all in grey and empty (no portal swirling in it),
 // with its shirt sign greyed out and COMING SOON above it
 function drawClosedDoor(cx, floorY) {
   const x = cx - DOOR_W / 2, y = floorY - DOOR_H, r = 7;
   const arch = (dx, dy, w, h, rr) => { ctx.beginPath(); ctx.roundRect(dx, dy, w, h, [rr, rr, 0, 0]); };
   ctx.fillStyle = '#b9b3c6'; arch(x - EDGE, y - EDGE, DOOR_W + 2 * EDGE, DOOR_H + EDGE, r + EDGE); ctx.fill();
   ctx.fillStyle = '#e4e0eb'; arch(x, y, DOOR_W, DOOR_H, r); ctx.fill();
-  ctx.fillStyle = '#d3cede';                     // two panels, like a closed door
-  ctx.beginPath(); ctx.roundRect(x + 8, y + 9, DOOR_W - 16, DOOR_H * 0.36, 4); ctx.roundRect(x + 8, y + DOOR_H * 0.52, DOOR_W - 16, DOOR_H * 0.4, 4); ctx.fill();
   ctx.save(); ctx.globalAlpha *= 0.45; ctx.filter = 'grayscale(1)'; drawShirt(cx, y - 22); ctx.restore();
   ctx.save();
   ctx.font = `900 11px ${FONT}`; ctx.textAlign = 'center'; if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
