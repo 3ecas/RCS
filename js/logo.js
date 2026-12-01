@@ -1,6 +1,6 @@
-// UpClub — The logo ("Soft Ascent" style, see design/soft-ascent.md): the letters U P C L U B built from thick
-// rounded strokes, each over a deeper offset layer like a stacked block, standing on a little platform with a
-// cube perched on top and a few shapes rising around it. Plain canvas drawing, so it scales to any size.
+// UpClub — The logo, in the game's own look: the letters U P C L U B built from thick rounded strokes, each
+// drawn like a cube (a soft pastel face inside a deep outline), standing on little platforms that climb like
+// stairs, with a cube hopping at the top. Plain canvas drawing, so it scales to any size.
 'use strict';
 
 // The pastel pairs [soft, deep] the art style is built from
@@ -47,58 +47,92 @@ const LOGO_LETTERS = {
     return 0.85 * u + r2;
   },
 };
-const LOGO_WORD = [['U', SOFT.rose], ['P', SOFT.apricot], ['C', SOFT.sky], ['L', SOFT.mint], ['U', SOFT.lilac], ['B', SOFT.rose]];
-const LOGO_CUBE_ON = 2;   // the cube perches on the C
+// (the portals' rainbow, in the style's pastel pairs, left to right)
+const LOGO_WORD = [['U', SOFT.rose], ['P', SOFT.apricot], ['C', SOFT.butter], ['L', SOFT.mint], ['U', SOFT.sky], ['B', SOFT.lilac]];
 
-// Draw the logo centred on cx with its platform's top at baseY. u = size unit (the strokes are u thick).
-// t = time in seconds (the shapes around it drift; pass 0 for a still image). opts.cube = the cube's colours.
+// Draw the logo centred on cx with its lowest step's top at baseY. u = size unit (the strokes are u thick).
+// t = time in seconds (the cube hops, the shapes drift; pass 0 for a still image). opts.cube = the cube's
+// colours [soft, deep]; opts.noShapes leaves out the rising shapes.
+// The look is the game's own: each letter is drawn like a cube — a soft face inside a deep outline — and stands
+// on its own little platform (white, lilac outline, like the start scene's), the platforms climbing like stairs
+// from left to right. At the top, a cube hops on the B.
 function drawLogoArt(c, cx, baseY, u, t = 0, opts = {}) {
   const letters = LOGO_WORD;
-  const gap = 0.95 * u, H = 4.6 * u, off = 0.32 * u;
-  const bot = baseY - u / 2 - off, top = bot - H + u;                      // stroke centres (the deep layer rests on the platform)
-  // Measure, then centre
-  const widths = letters.map(([L]) => { c.beginPath(); return LOGO_LETTERS[L](c, 0, top, bot, u); });
+  const edge = 0.26 * u, gap = u + 2 * edge + 0.16 * u, H = 5 * u, step = 0.5 * u;   // edge: the outline, like a cube's
+  const pe = 0.2 * u;                                                     // the platforms' thickness
+  const widths = letters.map(([L]) => { c.beginPath(); return LOGO_LETTERS[L](c, 0, 0, H, u); });
   const total = widths.reduce((a, b) => a + b, 0) + gap * (letters.length - 1);
-  let x = cx - total / 2;
+  const rise = step * (letters.length - 1);
   const base = c.globalAlpha;   // (respects a fade already in progress)
   c.save();
-  c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = u;
-  // The platform they stand on (a rounded bar with its deeper layer)
-  const pw = total + 2.4 * u, ph = 0.62 * u, px = cx - pw / 2;
-  const bar = (yy, col) => { c.fillStyle = col; c.beginPath(); c.roundRect(px, yy, pw, ph, ph / 2); c.fill(); };
-  if (!opts.noBar) { bar(baseY + off, SOFT.lilac[1]); bar(baseY, SOFT.lilac[0]); }   // (left out on the floor: the floor is its stand)
-  // Letters: the deep layer offset down-right, then the soft face
-  const xs = [];
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  // Where each letter goes: left to right, each standing a step higher than the last
+  const xs = [], floors = [];
+  let x = cx - total / 2;
+  letters.forEach((_, k) => { xs.push(x); floors.push(baseY + rise / 2 - k * step); x += widths[k] + gap; });
+  // The staircase they stand on: one block per letter, white with the lilac outline of the game's platforms
+  // (all the outlines first, then all the faces, so the steps join into one solid piece)
+  const half = (gap - u - 2 * edge) / 2, bottomY = baseY + rise / 2 + 1.1 * u, rr = 0.35 * u;
+  const stepRect = k => {
+    const x0 = xs[k] - u / 2 - edge - half - (k === 0 ? 0.25 * u : 0);
+    const x1 = xs[k] + widths[k] + u / 2 + edge + half + (k === letters.length - 1 ? 0.25 * u : 0);
+    return [x0, floors[k], x1 - x0, bottomY - floors[k]];
+  };
+  // (rounded only where a corner sticks out: each step's top-left, the top-right of the last, the two ends below)
+  const last = letters.length - 1;
+  const radii = (k, e) => [rr + e, k === last ? rr + e : 0, k === last ? rr + e : 0, k === 0 ? rr + e : 0];
+  c.fillStyle = SOFT.lilac[1];
+  letters.forEach((_, k) => { const [x0, y0, w0, h0] = stepRect(k); c.beginPath(); c.roundRect(x0 - pe, y0 - pe, w0 + 2 * pe, h0 + 2 * pe, radii(k, pe)); c.fill(); });
+  c.fillStyle = '#ffffff';
+  letters.forEach((_, k) => { const [x0, y0, w0, h0] = stepRect(k); c.beginPath(); c.roundRect(x0, y0, w0 + (k < last ? 1 : 0), h0, radii(k, 0)); c.fill(); });
+  c.fillStyle = 'rgba(154,132,214,0.18)';   // a soft band along each step's front, like the floor's blocks
+  letters.forEach((_, k) => { const [x0, y0, w0] = stepRect(k); c.beginPath(); c.roundRect(x0 + 0.3 * u, y0 + 0.35 * u, w0 - 0.6 * u, 0.3 * u, 0.15 * u); c.fill(); });
+  const tops = [];
   letters.forEach(([L, [soft, deep]], k) => {
-    xs.push(x);
-    for (const [dx, col] of [[off, deep], [0, soft]]) {
-      c.strokeStyle = col; c.beginPath();
-      LOGO_LETTERS[L](c, x + dx, top + dx, bot + dx, u);
-      c.stroke();
-    }
-    x += widths[k] + gap;
+    const x = xs[k], bot = floors[k] - u / 2 - edge, top = bot - H + u;
+    tops.push(top);
+    // a soft shadow, the deep outline, then the soft face — drawn like a cube
+    const path = () => { c.beginPath(); LOGO_LETTERS[L](c, x, top, bot, u); };
+    c.globalAlpha = base * 0.13; c.strokeStyle = '#4a3b63'; c.lineWidth = u + 2 * edge; c.save(); c.translate(0.2 * u, 0.12 * u); path(); c.stroke(); c.restore();
+    c.globalAlpha = base;
+    c.strokeStyle = deep; c.lineWidth = u + 2 * edge; path(); c.stroke();
+    c.strokeStyle = soft; c.lineWidth = u; path(); c.stroke();
+    // a little shine along the top of the face
+    c.globalAlpha = base * 0.45; c.strokeStyle = '#ffffff'; c.lineWidth = u * 0.22;
+    c.save(); c.beginPath(); c.rect(x - u, top - u, widths[k] + 2 * u, u * 0.55); c.clip();
+    c.translate(-0.12 * u, 0.02 * u); path(); c.stroke(); c.restore();
+    c.globalAlpha = base;
   });
-  // The cube, perched on the top of the C, gently bobbing
-  const cs = 1.15 * u, cubeX = xs[LOGO_CUBE_ON] + widths[LOGO_CUBE_ON] / 2 / 0.93 - cs / 2, bob = Math.sin(t * 2.2) * 0.06 * u;
-  const cubeY = top - u / 2 - cs + bob - 0.02 * u;
-  const cc = opts.cube || SOFT.apricot;
-  c.fillStyle = cc[1]; c.beginPath(); c.roundRect(cubeX + off * 0.7, cubeY + off * 0.7, cs, cs, cs * 0.18); c.fill();
-  c.fillStyle = cc[0]; c.beginPath(); c.roundRect(cubeX, cubeY, cs, cs, cs * 0.18); c.fill();
+  // The cube, hopping on top of the B (the last, highest letter) — a squash as it lands, a stretch as it leaves
+  const k = letters.length - 1, cs = 1.8 * u;
+  const ph2 = (t * 1.4) % 1, hop = Math.sin(ph2 * Math.PI), land = Math.max(0, 1 - ph2 / 0.12) + Math.max(0, (ph2 - 0.9) / 0.1);
+  const sy = 1 - 0.18 * land + 0.08 * hop, sx = 1 / sy;
+  const restY = tops[k] - u / 2 - edge, cw = cs * sx, ch = cs * sy;
+  const cubeX = xs[k] + widths[k] * 0.45 - cw / 2, cubeY = restY - ch - hop * 0.8 * u;
+  const [cSoft, cDeep] = opts.cube || ['#ff4fa3', '#c21f72'];
+  const r = Math.min(cw, ch) * 0.24, b = cs * 0.1;
+  c.globalAlpha = base * 0.15 * (1 - hop * 0.6); c.fillStyle = '#4a3b63';   // its shadow on the letter
+  c.beginPath(); c.ellipse(cubeX + cw / 2, restY + 0.05 * u, cw * (0.45 - hop * 0.15), 0.12 * u, 0, 0, Math.PI * 2); c.fill();
+  c.globalAlpha = base;
+  c.fillStyle = cDeep; c.beginPath(); c.roundRect(cubeX, cubeY, cw, ch, r); c.fill();
+  c.fillStyle = cSoft; c.beginPath(); c.roundRect(cubeX + b, cubeY + b, cw - 2 * b, ch - 2 * b, Math.max(0, r - b)); c.fill();
   c.fillStyle = '#4a3b63';
   const blink = (t % 4.2) > 4.05;
-  for (const ex of [0.36, 0.64]) c.fillRect(cubeX + cs * ex - cs * 0.05, cubeY + cs * (blink ? 0.4 : 0.32), cs * 0.1, cs * (blink ? 0.04 : 0.2));
-  // A few shapes rising around it (left out with opts.noShapes: the wall logo draws its own, drifting)
+  for (const ex of [0.36, 0.64]) {
+    const ew = cw * 0.11, eh = blink ? ch * 0.05 : ch * 0.24;
+    c.beginPath(); c.roundRect(cubeX + cw * ex - ew / 2, cubeY + ch * 0.32 + (blink ? ch * 0.1 : 0), ew, eh, ew / 2); c.fill();
+  }
+  // A few shapes rising around it
   if (opts.noShapes) { c.globalAlpha = base; c.restore(); return; }
   const SH = ['dot', 'tri', 'ring', 'plus', 'sq'], cols = Object.values(SOFT);
-  // (evenly spread: four lanes each side, each shape a quarter of the way up from the one below it)
-  for (let k = 0; k < 16; k++) {
-    const h = n => ((Math.sin(k * 127.1 + n * 311.7) * 43758.5453) % 1 + 1) % 1;
-    const side = k % 2 ? 1 : -1, lane = (k >> 1) % 4;
-    const ry = ((k >> 3) * 0.5 + lane * 0.27 + h(2) * 0.1 + t * 0.05) % 1;
+  for (let n = 0; n < 16; n++) {
+    const h = m => ((Math.sin(n * 127.1 + m * 311.7) * 43758.5453) % 1 + 1) % 1;
+    const side = n % 2 ? 1 : -1, lane = (n >> 1) % 4;
+    const ry = ((n >> 3) * 0.5 + lane * 0.27 + h(2) * 0.1 + t * 0.05) % 1;
     const yy = baseY - ry * 6.2 * u;
-    const xx = cx + side * (total / 2 + 1.0 * u + lane * 0.95 * u + h(1) * 0.3 * u);
+    const xx = cx + side * (total / 2 + 1.3 * u + lane * 0.95 * u + h(1) * 0.3 * u);
     c.globalAlpha = base * 0.8 * Math.sin(ry * Math.PI);
-    drawShape(c, SH[(k + lane) % SH.length], xx, yy, (0.15 + h(4) * 0.1) * u, cols[(k + lane) % cols.length][1], t * (0.4 + h(6) * 0.6) + k);
+    drawShape(c, SH[(n + lane) % SH.length], xx, yy, (0.15 + h(4) * 0.1) * u, cols[(n + lane) % cols.length][1], t * (0.4 + h(6) * 0.6) + n);
   }
   c.globalAlpha = base;
   c.restore();
@@ -121,6 +155,7 @@ function drawShape(c, kind, x, y, r, col, rot = 0) {
 // The logo in the start scene: small, set into the middle of the floor between the two players' keys,
 // with the best height under it — nothing in the tower can ever cover it there
 function drawFloorLogo() {
-  drawLogoArt(ctx, W / 2, GROUND_Y + 96, 11, time, { noShapes: true, noBar: true });
-  if (best > 0) text('BEST ' + best + ' m', W / 2, GROUND_Y + 128, 14, PAL.inkSoft, 'center', 800);
+  const C = COLORS[myColor];   // (the cube on it is in your colour)
+  drawLogoArt(ctx, W / 2, GROUND_Y + 99, 10, time, { noShapes: true, cube: [C.c, C.d] });
+  if (best > 0) text('BEST ' + best + ' m', W / 2, GROUND_Y + 142, 13, PAL.inkSoft, 'center', 800);
 }
