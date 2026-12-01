@@ -29,13 +29,10 @@ function drawAppIcon(c, x, y, S, t = 0) {
       const cx = lx + ws[k] / 2;
       if (ch === 'cube') drawIconCube(c, cx, baseY, size, u, t);
       else {
-        for (const [dy, col, lw, fill] of [[9 * u, 'rgba(74,59,99,0.22)', 30 * u, false], [0, ICON_INK, 26 * u, false], [0, face, 0, true]]) {
+        for (const [dy, col, lw, fill] of [[4 * u, 'rgba(74,59,99,0.1)', 28 * u, false], [0, ICON_INK, 26 * u, false], [0, face, 0, true]]) {
           if (fill) { c.fillStyle = col; c.fillText(ch, cx, baseY); }
           else { c.strokeStyle = col; c.lineWidth = lw; c.strokeText(ch, cx, baseY + dy); }
         }
-        // a little shine near the top of each letter
-        c.save(); c.beginPath(); c.rect(cx - ws[k], baseY - size * 0.72, ws[k] * 2, size * 0.1); c.clip();
-        c.globalAlpha = 0.3; c.fillStyle = '#ffffff'; c.fillText(ch, cx, baseY); c.restore();
       }
       lx += ws[k] + gap;
     });
@@ -50,7 +47,7 @@ function drawIconCube(c, cx, baseY, size, u, t) {
   const ph = (t * 1.2) % 1, hop = Math.sin(ph * Math.PI), land = Math.max(0, 1 - ph / 0.12);
   const s = size * 0.54, sy = 1 - 0.14 * land, sx = 1 / sy, w = s * sx, h = s * sy;
   const floor = baseY - 4 * u, y = floor - h - hop * 26 * u, x = cx - w / 2;
-  c.fillStyle = 'rgba(74,59,99,0.18)';
+  c.fillStyle = 'rgba(74,59,99,0.08)';
   c.beginPath(); c.ellipse(cx, floor + 4 * u, w * (0.42 - hop * 0.12), 9 * u, 0, 0, Math.PI * 2); c.fill();
   const r = w * 0.24, b = 26 * u * 0.5;
   c.fillStyle = ICON_INK; c.beginPath(); c.roundRect(x - b, y - b, w + 2 * b, h + 2 * b, r + b); c.fill();   // the same ink outline as the letters
