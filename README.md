@@ -1,6 +1,6 @@
 # TopHop
 
-A pastel tower-climbing browser game. Jump up the platforms, stay ahead of the scrolling screen, and dodge spikes, shurikens, wall flames and fireballs.
+A pastel tower-climbing browser game (live at **https://www.tophop.org**; `robots.txt`, `sitemap.xml`, a hidden text description and VideoGame structured data in `index.html` help search engines list it). Jump up the platforms, stay ahead of the scrolling screen, and dodge spikes, shurikens, wall flames and fireballs.
 
 ## Play
 - **Online:** **https://www.tophop.org** (GitHub Pages, with the domain pointed at it; `https://3ecas.github.io/RCS/` forwards there). Players only ever use this address. Multiplayer connects behind the scenes to the matchmaking server on Render (`SERVER_URL` in `js/net.js`); the page wakes that server up as soon as it opens.

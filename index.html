@@ -24,10 +24,34 @@
 <meta name="twitter:title" content="TopHop — hop up the tower, race your friends">
 <meta name="twitter:description" content="A cute tower-climbing race. Hop up, dodge obstacles and race friends online. Free in your browser.">
 <meta name="twitter:image" content="https://www.tophop.org/icons/share.png">
-<link rel="stylesheet" href="css/style.css?v=169">
+<!-- For search engines: what this page is -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "TopHop",
+  "url": "https://www.tophop.org/",
+  "image": "https://www.tophop.org/icons/share.png",
+  "description": "A cute tower-climbing race game. Hop up the tower, dodge spikes, flames and shurikens, and race your friends online or play solo and co-op. Free in your browser.",
+  "genre": ["Platformer", "Arcade", "Racing", "Multiplayer"],
+  "gamePlatform": "Web browser",
+  "playMode": ["SinglePlayer", "CoOp", "MultiPlayer"],
+  "applicationCategory": "Game",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<link rel="stylesheet" href="css/style.css?v=170">
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="c" aria-label="TopHop game"></canvas>
+<!-- What the game is, in words: read by screen readers and search engines (the game itself is drawn on the canvas) -->
+<main class="sr-only">
+  <h1>TopHop — a free tower-climbing race game</h1>
+  <p>TopHop is a cute, colourful platformer you play in your browser. Hop up an endless tower of platforms as the screen climbs, wall-jump, ride springs and water jets, and dodge spikes, flames, lightning and shurikens.</p>
+  <p>Play solo to beat your best height, team up with a friend on one keyboard in co-op, or race other players online in public lobbies or private rooms with a password. Dress up your cube in the wardrobe with colours, faces, hats and patterns.</p>
+  <p>Free, no download, works on any computer with a keyboard. Controls: W A S D or the arrow keys.</p>
+</main>
 <!-- Chat box for the online room (js/chat.js) -->
 <!-- Private room password box (js/private.js) -->
 <div id="priv" class="priv-box" role="dialog" aria-label="Private room">
@@ -37,40 +61,40 @@
   <div class="priv-hint">Enter to join · Esc to cancel</div>
 </div>
 <input id="chat" class="chat-box" maxlength="80" placeholder="Say something…" autocomplete="off" spellcheck="false" aria-label="Chat message">
-<!-- ?v=169: bump this number on every update so browsers load the new files instead of old saved copies. -->
+<!-- ?v=170: bump this number on every update so browsers load the new files instead of old saved copies. -->
 <!-- Plain scripts (not modules) so the game also runs when index.html is opened straight from disk. Order matters. -->
-<script src="js/config.js?v=169"></script>
-<script src="js/utils.js?v=169"></script>
-<script src="js/logo.js?v=169"></script>
-<script src="js/icon.js?v=169"></script>
-<script src="js/canvas.js?v=169"></script>
-<script src="js/input.js?v=169"></script>
-<script src="js/audio.js?v=169"></script>
-<script src="js/music.js?v=169"></script>
-<script src="js/look.js?v=169"></script>
-<script src="js/state.js?v=169"></script>
-<script src="js/net.js?v=169"></script>
-<script src="js/level.js?v=169"></script>
-<script src="js/pieces.js?v=169"></script>
-<script src="js/obstacles/spikes.js?v=169"></script>
-<script src="js/obstacles/shuriken.js?v=169"></script>
-<script src="js/obstacles/flame.js?v=169"></script>
-<script src="js/obstacles/zapper.js?v=169"></script>
-<script src="js/obstacles/fireball.js?v=169"></script>
-<script src="js/obstacles/bubbles.js?v=169"></script>
-<script src="js/obstacles.js?v=169"></script>
-<script src="js/effects.js?v=169"></script>
-<script src="js/menu.js?v=169"></script>
-<script src="js/lobby.js?v=169"></script>
-<script src="js/wardrobe.js?v=169"></script>
-<script src="js/room.js?v=169"></script>
-<script src="js/hub.js?v=169"></script>
-<script src="js/lift.js?v=169"></script>
-<script src="js/chat.js?v=169"></script>
-<script src="js/private.js?v=169"></script>
-<script src="js/game.js?v=169"></script>
-<script src="js/render.js?v=169"></script>
-<script src="js/hud.js?v=169"></script>
-<script src="js/main.js?v=169"></script>
+<script src="js/config.js?v=170"></script>
+<script src="js/utils.js?v=170"></script>
+<script src="js/logo.js?v=170"></script>
+<script src="js/icon.js?v=170"></script>
+<script src="js/canvas.js?v=170"></script>
+<script src="js/input.js?v=170"></script>
+<script src="js/audio.js?v=170"></script>
+<script src="js/music.js?v=170"></script>
+<script src="js/look.js?v=170"></script>
+<script src="js/state.js?v=170"></script>
+<script src="js/net.js?v=170"></script>
+<script src="js/level.js?v=170"></script>
+<script src="js/pieces.js?v=170"></script>
+<script src="js/obstacles/spikes.js?v=170"></script>
+<script src="js/obstacles/shuriken.js?v=170"></script>
+<script src="js/obstacles/flame.js?v=170"></script>
+<script src="js/obstacles/zapper.js?v=170"></script>
+<script src="js/obstacles/fireball.js?v=170"></script>
+<script src="js/obstacles/bubbles.js?v=170"></script>
+<script src="js/obstacles.js?v=170"></script>
+<script src="js/effects.js?v=170"></script>
+<script src="js/menu.js?v=170"></script>
+<script src="js/lobby.js?v=170"></script>
+<script src="js/wardrobe.js?v=170"></script>
+<script src="js/room.js?v=170"></script>
+<script src="js/hub.js?v=170"></script>
+<script src="js/lift.js?v=170"></script>
+<script src="js/chat.js?v=170"></script>
+<script src="js/private.js?v=170"></script>
+<script src="js/game.js?v=170"></script>
+<script src="js/render.js?v=170"></script>
+<script src="js/hud.js?v=170"></script>
+<script src="js/main.js?v=170"></script>
 </body>
 </html>

@@ -16,6 +16,8 @@
 html, body { margin: 0; height: 100%; background: #f6eef6; overflow: hidden; font-family: 'Fredoka', ui-rounded, sans-serif; }
 body { display: flex; align-items: center; justify-content: center; }
 canvas { display: block; }
+/* Text only for screen readers and search engines (the game is drawn on the canvas) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Chat box in the online room (js/chat.js) */
 .chat-box {
