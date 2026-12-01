@@ -1,4 +1,4 @@
-// RCS — Starts the game and runs it: every frame advances the game by exactly the time that passed,
+// UpClub — Starts the game and runs it: every frame advances the game by exactly the time that passed,
 // in small equal steps (at most STEP long). Screens refresh at 60, 75, 120, 144 Hz…: a fixed number of
 // updates per second would land unevenly on the frames and make the motion judder.
 'use strict';

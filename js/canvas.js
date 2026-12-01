@@ -1,4 +1,4 @@
-// RCS — The drawing canvas. It always fills the whole window. The tower (the arena, W × H) is scaled to fit
+// UpClub — The drawing canvas. It always fills the whole window. The tower (the arena, W × H) is scaled to fit
 // and centred: a wide window shows extra wall at the sides, a tall one extra sky above.
 'use strict';
 

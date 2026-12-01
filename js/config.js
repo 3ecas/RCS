@@ -1,4 +1,4 @@
-// RCS — Game settings: sizes, physics, colours and when each obstacle appears.
+// UpClub — Game settings: sizes, physics, colours and when each obstacle appears.
 'use strict';
 
 // The arena is H tall and ARENA_W wide, the same for everyone (offline and online). A wider window shows

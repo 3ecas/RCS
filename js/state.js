@@ -1,4 +1,4 @@
-// RCS — Game state: saved best height, current screen, players, and starting a new tower.
+// UpClub — Game state: saved best height, current screen, players, and starting a new tower.
 'use strict';
 
 let best = 0, totalGems = 0;   // totalGems: every gem this computer has ever picked up (unlocks wardrobe items)

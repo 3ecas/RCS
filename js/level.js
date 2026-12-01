@@ -1,4 +1,4 @@
-// RCS — Building the tower: platforms, spikes, shurikens and wall flames.
+// UpClub — Building the tower: platforms, spikes, shurikens and wall flames.
 'use strict';
 
 // A new tower: the starting floor, then rows of platforms up to just above the screen.

@@ -1,4 +1,4 @@
-// RCS — Small maths and colour helpers.
+// UpClub — Small maths and colour helpers.
 'use strict';
 
 const rand = (a, b) => a + Math.random() * (b - a);

@@ -1,4 +1,4 @@
-// RCS — Flamethrowers: a nozzle that fires a flame on a timer (a flicker of warning first). ox, oy = the
+// UpClub — Flamethrowers: a nozzle that fires a flame on a timer (a flicker of warning first). ox, oy = the
 // nozzle, dx, dy = which way the flame goes, len / thick = its reach and thickness. Placed from the platforms:
 //  - from the side wall next to a platform, in the air above it, reaching past its middle
 //  - on a platform: at one end straight up (time your landing / take-off), or sideways from the end you

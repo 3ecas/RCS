@@ -1,4 +1,4 @@
-// RCS — Water columns (water region): helpers, not hazards — a column of rising bubbles from a row up to three
+// UpClub — Water columns (water region): helpers, not hazards — a column of rising bubbles from a row up to three
 // rows higher that pushes you up. Placed from the platforms: rising through the path (at a platform, a little
 // to one side), never close to another column that overlaps it, never through a pillar.
 'use strict';

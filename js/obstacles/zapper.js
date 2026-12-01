@@ -1,4 +1,4 @@
-// RCS — Lightning: a beam between two posts, switching on and off on a timer (it flickers before it comes on).
+// UpClub — Lightning: a beam between two posts, switching on and off on a timer (it flickers before it comes on).
 // Placed from the platforms: over the platform and across the jump to it from the step before (sometimes
 // a little tilted), so it always lies across your way up.
 'use strict';

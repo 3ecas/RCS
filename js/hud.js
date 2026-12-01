@@ -1,4 +1,4 @@
-// RCS — Drawing the score, menus, buttons and other on-screen text.
+// UpClub — Drawing the score, menus, buttons and other on-screen text.
 'use strict';
 
 // Draw a centred row of coloured text pieces (e.g. one score per player)

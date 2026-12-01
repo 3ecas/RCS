@@ -1,4 +1,4 @@
-// RCS — Set pieces: the tower's path is built from short patterns, a few rows each, picked at random
+// UpClub — Set pieces: the tower's path is built from short patterns, a few rows each, picked at random
 // (from the tower's seed, so online everyone gets the same):
 //   scatter  — loose platforms, each within jumping reach of the last (the old way)
 //   stairs   — a zigzag staircase of short steps

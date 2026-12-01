@@ -1,4 +1,4 @@
-// RCS online server: serves the game (index.html, css/, js/, fonts/) and runs a shared room where up to 10 players get ready and race.
+// UpClub online server: serves the game (index.html, css/, js/, fonts/) and runs a shared room where up to 10 players get ready and race.
 // No dependencies — uses only Node's built-in modules (Node 18+).
 //
 //   node server/server.js            (listens on $PORT, or 10000)
@@ -310,4 +310,4 @@ function onMessage(c, text) {
   }
 }
 
-server.listen(PORT, () => console.log(`RCS server on http://localhost:${PORT}`));
+server.listen(PORT, () => console.log(`UpClub server on http://localhost:${PORT}`));

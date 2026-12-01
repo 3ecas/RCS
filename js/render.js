@@ -1,4 +1,4 @@
-// RCS — Drawing the world: background, walls, platforms, hazards and players.
+// UpClub — Drawing the world: background, walls, platforms, hazards and players.
 'use strict';
 
 // Background colours: the region's, blending into the next region's over the last 20 m before it

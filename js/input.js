@@ -1,4 +1,4 @@
-// RCS — Keyboard and mouse input.
+// UpClub — Keyboard and mouse input.
 'use strict';
 
 const keys = {}, pressed = {};

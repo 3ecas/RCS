@@ -1,4 +1,4 @@
-// RCS — Private rooms. The PRIVATE portal in the online hub (js/hub.js) opens a little box asking for a room password.
+// UpClub — Private rooms. The PRIVATE portal in the online hub (js/hub.js) opens a little box asking for a room password.
 // Everyone who types the same password goes into the same room, away from the public one: a way to play
 // with friends. (The password isn't a secret kept by the server — it's a meeting place: pick one only your
 // friends would guess.) Enter joins, Esc cancels.

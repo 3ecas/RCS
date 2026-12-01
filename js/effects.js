@@ -1,4 +1,4 @@
-// RCS — Particles and floating text. Particles are the style's little shapes (dots, triangles, rings,
+// UpClub — Particles and floating text. Particles are the style's little shapes (dots, triangles, rings,
 // plus marks, squares), each spinning a little as it flies and fades.
 'use strict';
 

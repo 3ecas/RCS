@@ -1,4 +1,4 @@
-// RCS — Sound effects, generated with the Web Audio API (no sound files).
+// UpClub — Sound effects, generated with the Web Audio API (no sound files).
 'use strict';
 
 let actx = null, muted = false, noiseBuf = null;

@@ -1,4 +1,4 @@
-// RCS — Music and ambience, generated with the Web Audio API (no sound files).
+// UpClub — Music and ambience, generated with the Web Audio API (no sound files).
 //
 // The music is 8-bit chiptune: pulse waves (12.5%, 25% and 50% duty, like an old console's square
 // channels) for melodies and arpeggios, a triangle for the bass, and short noise bursts for the drums.

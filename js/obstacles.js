@@ -1,4 +1,4 @@
-// RCS — The obstacle generator. For each row of the path it decides which obstacle (if any) the row gets —
+// UpClub — The obstacle generator. For each row of the path it decides which obstacle (if any) the row gets —
 // from the region's hazards, how far up the tower you are, and whether the row before had one (a row after
 // a hazard is always clear) — and hands it the platforms; each obstacle then positions itself from them
 // (js/obstacles/*.js). It also runs them all each frame and checks whether a cube was hit.
