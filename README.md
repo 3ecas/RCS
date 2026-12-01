@@ -3,7 +3,7 @@
 A pastel tower-climbing browser game. Jump up the platforms, stay ahead of the scrolling screen, and dodge spikes, shurikens, wall flames and fireballs.
 
 ## Play
-- **Online:** open GitHub Pages — `https://3ecas.github.io/RCS/`. Players only ever use this address. Multiplayer connects behind the scenes to the matchmaking server on Render (`SERVER_URL` in `js/net.js`); the page wakes that server up as soon as it opens.
+- **Online:** **https://www.tophop.org** (GitHub Pages, with the domain pointed at it; `https://3ecas.github.io/RCS/` forwards there). Players only ever use this address. Multiplayer connects behind the scenes to the matchmaking server on Render (`SERVER_URL` in `js/net.js`); the page wakes that server up as soon as it opens.
 - **On your computer:** double-click `index.html`. Local play works; Multiplayer needs the Render server to be running.
 
 ## Starting a game (the lobby)
@@ -100,7 +100,7 @@ The scripts are plain `<script>` files (not modules) so the game also runs when 
 Every push to `main` redeploys automatically. Free Render services fall asleep after ~15 minutes without visitors; the first connection then takes up to a minute (the game shows "Connecting to the server…").
 
 ### GitHub Pages
-In the repository's **Settings → Pages**, deploy from the `main` branch, root folder. The game is then at `https://3ecas.github.io/RCS/`.
+In the repository's **Settings → Pages**, deploy from the `main` branch, root folder. The game is then at `https://3ecas.github.io/RCS/`. The custom domain `www.tophop.org` is set under **Custom domain** on the same page; its DNS (at Squarespace) has four A records for `@` — 185.199.108.153, .109.153, .110.153, .111.153 — and a CNAME `www` → `3ecas.github.io`.
 
 ### Test online play on your own computer
 ```
