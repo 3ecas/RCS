@@ -1,0 +1,3 @@
+# Godot's own cache (rebuilt when the project opens)
+.godot/
+*.import
