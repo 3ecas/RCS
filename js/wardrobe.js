@@ -107,10 +107,13 @@ function warpOf(p) {
 const holdOf = id => clamp((doorHold[id] || 0) / DOOR_HOLD, 0, 1);
 
 // Start scene / online room: anyone standing in the wardrobe portal for a second takes everyone inside
-// WARDROBE_ON = false: the wardrobe is "coming soon" — its door is there, grey and shut (no portal), and everyone
-// gets a random colour instead (js/state.js). All the wardrobe's code stays; set it to true to open it again.
-const WARDROBE_ON = false;
-if (!WARDROBE_ON) randomColors();   // (js/state.js: a random colour for each player, every visit)
+// The STUDIO portal leads into the Cube Studio (js/studio.js), where you draw your own cube. (WARDROBE_ON = false
+// would shut it again: a grey door marked COMING SOON.) Until you've made a cube of your own there, each visit
+// gives every player a random colour — the two players on one computer always different ones.
+const WARDROBE_ON = true;
+let customCube = false;
+try { customCube = localStorage.getItem('tophop.custom') === '1'; } catch (e) {}
+if (!WARDROBE_ON || !customCube) randomColors();
 function checkWardrobeDoor(dt) {
   if (!WARDROBE_ON) return;
   if (holdDoor('wardrobe', sceneDoorX(), dt)) startDoor(true);
@@ -172,12 +175,7 @@ function enterWardrobe() {
   sfx.beep(520);
   wardrobe.exitX = W - WALL - CORNER_X;
   platforms = [{ id: 0, x: WALL, y: GROUND_Y, w: W - 2 * WALL, h: 70, type: 'ground', dx: 0, dy: 0, t: 0, falling: false }];
-  // The four wardrobe platforms, one jump above the floor, left of the exit
-  const left = WALL + 20, right = wardrobe.exitX - 110, slot = (right - left) / WEAR.length, w = Math.min(190, slot - 50);
-  WEAR.forEach((wear, k) => {
-    const cx = left + slot * (k + 0.5);
-    platforms.push({ id: nextPid++, x: cx - w / 2, y: GROUND_Y - ROW_GAP, w, h: 30, type: 'normal', menu: 'wear', wear, dx: 0, dy: 0, t: 0, falling: false });
-  });
+  openStudio();   // (js/studio.js)
   players.forEach((p, k) => {
     p.x = p.prevX = wardrobe.exitX - 50 - PS - k * 50; p.y = p.prevY = GROUND_Y - p.h;
     p.vx = p.vy = 0; p.onGround = true; p.ground = platforms[0]; p.face = -1;
@@ -201,16 +199,6 @@ function leaveWardrobe() {
     netSend({ t: 'look', colors: mine.map(p => localColor(p.slot || 0)), looks: mine.map(p => localLook(p.slot || 0)) });
     syncRoomCubes();
   }
-}
-
-function updateWardrobe(dt) {
-  time += dt;
-  const click = ui.click; ui.click = null;
-  if (click && cornerIcons().some(b => inside(b, click.x, click.y))) toggleMute();
-  updateWorld(dt);
-  for (const p of players) updatePlayer(p, dt);
-  updateParticles(dt);
-  if (holdDoor('exit', wardrobe.exitX, dt) || pressed.Escape) startDoor(false);
 }
 
 // The wardrobe's way in (and out): an arch holding a hypnotic rainbow portal (rings flowing in, a turning spiral), and a
@@ -269,7 +257,7 @@ function drawDoor(cx, floorY, label, hold, open = 0) {
 
 // The wardrobe door in the start scene / the online room (drawn behind the cubes)
 function drawLobbyDoor() {
-  if (WARDROBE_ON) drawDoor(sceneDoorX(), GROUND_Y, '', holdOf('wardrobe'), doorOpen(true));
+  if (WARDROBE_ON) drawDoor(sceneDoorX(), GROUND_Y, 'STUDIO', holdOf('wardrobe'), doorOpen(true));
   else drawClosedDoor(sceneDoorX(), GROUND_Y);
   if (state === 'room') drawRoomExit();
   else if (state === 'hub') drawHubPortals();   // FIND MATCH, PRIVATE, EXIT (js/hub.js)
@@ -303,43 +291,7 @@ function drawRoomExit() {
   drawDoor(ROOM_EXIT_X(), GROUND_Y, 'EXIT', holdOf('roomExit'), 0);
 }
 
-// Inside: striped wallpaper, the exit door and the mirror with a big view of each cube
-function drawWardrobeRoom() {
-  // Wallpaper: soft lilac stripes with a little row of dots
-  ctx.fillStyle = 'rgba(200,182,242,0.14)';
-  for (let x = WALL; x < W - WALL; x += 60) ctx.fillRect(x, -OY, 30, GROUND_Y + OY);
-  drawDoor(wardrobe.exitX, GROUND_Y, 'EXIT', holdOf('exit'), doorOpen(false));
-  // Mirror
-  const n = players.length, mw = 260 * n + 80, mh = 330, mx = W / 2 - mw / 2, my = 120;
-  ctx.fillStyle = SOFT.lilac[0]; ctx.beginPath(); ctx.roundRect(mx - 12, my - 12, mw + 24, mh + 24, 22); ctx.fill();
-  ctx.strokeStyle = SOFT.lilac[1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(mx - 11, my - 11, mw + 22, mh + 22, 21); ctx.stroke();
-  ctx.fillStyle = '#f3f9ff'; ctx.beginPath(); ctx.roundRect(mx, my, mw, mh, 12); ctx.fill();
-  // a glint: two soft diagonal bars, kept inside the glass
-  ctx.save(); ctx.beginPath(); ctx.roundRect(mx, my, mw, mh, 12); ctx.clip();
-  ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.translate(mx + 40, my + 30); ctx.rotate(-0.7);
-  ctx.beginPath(); ctx.roundRect(-60, -9, 120, 18, 9); ctx.roundRect(-40, 18, 80, 8, 4); ctx.fill();
-  ctx.restore();
-  players.forEach((p, k) => {
-    const cx = mx + 40 + 260 * k + 130, s = 110;
-    const bob = Math.sin(time * 3 + k) * 4;
-    cube(cx - s / 2, my + 70 + bob, s, { c: p.color, d: p.dark }, p.look);
-    text(p.name.toUpperCase(), cx, my + 236, 20, p.dark, 'center', 900);
-  });
-  // Gems: how many you have, and a bar filling up toward the next unlock
-  if (!GEMS_ON) return;
-  const nx = nextUnlock(), gy = my + mh - 34, gx = W / 2;
-  drawGemIcon(gx - 92, gy - 5, 9);
-  text(String(totalGems), gx - 78, gy + 1, 16, '#1f97ab', 'left', 900);
-  if (nx) {
-    const bx = gx - 40, bw = 132, prev = Math.max(0, ...Object.values(NEED).flat().filter(v => v <= totalGems));
-    ctx.fillStyle = 'rgba(91,75,107,0.12)'; ctx.fillRect(bx, gy - 9, bw, 8);
-    ctx.fillStyle = '#2fb7cc'; ctx.fillRect(bx, gy - 9, bw * clamp((totalGems - prev) / (nx.need - prev), 0, 1), 8);
-    text(`${nx.name} ${nx.need}`, bx + bw + 8, gy, 13, PAL.inkSoft, 'left', 800);
-  } else text('all unlocked', gx - 40, gy, 13, PAL.good, 'left', 900);
-}
+// Inside is the Cube Studio, drawn over everything by its HUD (js/studio.js)
+function drawWardrobeRoom() {}
 
-function drawWardrobeHUD() {
-  ctx.save(); ctx.translate(0, -OY);
-  text('WARDROBE', W / 2, 78, 44, PAL.ink, 'center', 900);
-  ctx.restore();
-}
+function drawWardrobeHUD() { drawStudio(); }

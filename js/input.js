@@ -23,7 +23,10 @@ function toGame(e) {
   return { x: (e.clientX - r.left) * VW / r.width - OX, y: (e.clientY - r.top) * VH / r.height - OY };
 }
 canvas.addEventListener('mousemove', e => { if (typeof ui === 'undefined') return; const g = toGame(e); ui.mx = g.x; ui.my = g.y; ui.mouseMoved = true; });
-canvas.addEventListener('mousedown', e => { if (typeof ui === 'undefined') return; ui.click = toGame(e); audioInit(); });
+canvas.addEventListener('mousedown', e => { if (typeof ui === 'undefined') return; ui.click = toGame(e); ui.mdown = true; const g = ui.click; ui.mx = g.x; ui.my = g.y; audioInit(); });
+// (held down and dragged: the Cube Studio moves, resizes, turns and draws with it — js/studio.js)
+addEventListener('mouseup', () => { if (typeof ui !== 'undefined') ui.mdown = false; });
+canvas.addEventListener('wheel', e => { if (typeof ui === 'undefined' || state !== 'wardrobe') return; e.preventDefault(); ui.wheel += e.deltaY; }, { passive: false });
 addEventListener('blur', () => {
   for (const k in keys) keys[k] = false;
   if (typeof state === 'undefined' || typeof net === 'undefined') return;   // still loading

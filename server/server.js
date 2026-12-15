@@ -172,7 +172,7 @@ setInterval(() => {
 //  - otherwise (everyone in the room scene), when every computer in the room is ready (at least 2).
 // Anyone joining while a race is on waits in the room for the next one.
 const MAX_PLAYERS = 10;
-const PROTOCOL = 30;              // game and server must speak the same version
+const PROTOCOL = 31;              // game and server must speak the same version
 const rooms = [];
 
 const cubesIn = list => list.reduce((n, c) => n + c.colors.length, 0);
@@ -244,6 +244,18 @@ function leaveRoom(c) {
   maybeStart(r);
 }
 
+// A cube's look from a player: face / hat / pattern numbers, and up to 10 layers of art drawn in the Cube Studio
+// (each a short list of whole numbers; drawings carry at most 60 points). Anything else is dropped.
+function cleanLookS(l) {
+  const n = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v || 0)));
+  const art = (Array.isArray(l.a) ? l.a : []).slice(0, 10).filter(L => Array.isArray(L)).map(L => {
+    const out = [n(L[0], 0, 9), n(L[1], -650, 1650), n(L[2], -650, 1650), n(L[3], 40, 1600), n(L[4], -360, 360), n(L[5], 0, 31)];
+    if (out[0] === 9) { const pts = (Array.isArray(L[6]) ? L[6] : []).slice(0, 120).map(v => n(v, -100, 100)); out.push(pts.length % 2 ? pts.slice(0, -1) : pts, n(L[7], 2, 60)); }
+    return out;
+  });
+  return { f: n(l.f, 0, 15), h: n(l.h, 0, 15), p: n(l.p, 0, 15), a: art };
+}
+
 function onMessage(c, text) {
   let m;
   try { m = JSON.parse(text); } catch (e) { return; }
@@ -260,7 +272,7 @@ function onMessage(c, text) {
     c.colors = colors.length ? colors : [0];
     // Each cube's look: small whole numbers only (the game checks the ranges)
     const looks = Array.isArray(m.looks) ? m.looks : [];
-    c.looks = c.colors.map((_, k) => { const l = looks[k] || {}; return { f: Math.max(0, Math.min(15, l.f | 0)), h: Math.max(0, Math.min(15, l.h | 0)), p: Math.max(0, Math.min(15, l.p | 0)) }; });
+    c.looks = c.colors.map((_, k) => { const l = looks[k] || {}; return cleanLookS(l); });
     // The name the player typed: letters, numbers, spaces and a few symbols, at most 12 characters
     c.name = String(m.name || '').replace(/[^\p{L}\p{N} _.'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 12);
     // A private room's password ('' = the public rooms): the same password puts you in the same room
@@ -279,7 +291,7 @@ function onMessage(c, text) {
     if (!r || !Array.isArray(m.colors) || m.colors.length !== c.colors.length) return;
     c.colors = m.colors.map(v => Math.max(0, Math.min(17, v | 0)));
     const looks = Array.isArray(m.looks) ? m.looks : [];
-    c.looks = c.colors.map((_, k) => { const l = looks[k] || {}; return { f: Math.max(0, Math.min(15, l.f | 0)), h: Math.max(0, Math.min(15, l.h | 0)), p: Math.max(0, Math.min(15, l.p | 0)) }; });
+    c.looks = c.colors.map((_, k) => { const l = looks[k] || {}; return cleanLookS(l); });
     roomStatus(r);
   } else if (m.t === 'toRoom') {
     // Back to the room scene (e.g. knocked out and done watching): out of the race, still in the room.

@@ -8,7 +8,7 @@ const SERVER_URL = 'wss://top-hop.onrender.com/ws';   // (the server in Frankfur
 // me: which computer we are in the race. roster: every cube's colour, owner and name.
 // room: the shared room (who's in it, who's ready). round: which race in the room this is;
 // sentOver: told the server this race has ended.
-const PROTOCOL = 30;   // must match the server's; an outdated copy of the game is told to refresh
+const PROTOCOL = 31;   // must match the server's; an outdated copy of the game is told to refresh
 const net = { fps: 60, ping: 0, pingT: 0, ws: null, status: 'off', me: 0, local: 1, roster: null, room: null, round: 0, sentOver: false, sendT: 0, banner: '', bannerT: 0 };
 
 function netUrl() {

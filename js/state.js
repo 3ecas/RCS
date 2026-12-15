@@ -39,7 +39,7 @@ function saveLook() {
 // A look from storage or another computer: whole numbers within range
 function cleanLook(l) {
   const n = (v, max) => Math.max(0, Math.min(max - 1, (l && l[v]) | 0));
-  return { f: n('f', FACES.length), h: n('h', HATS.length), p: n('p', PATTERNS.length) };
+  return { f: n('f', FACES.length), h: n('h', HATS.length), p: n('p', PATTERNS.length), a: cleanArt(l && l.a) };
 }
 
 // ---------- World state ----------
@@ -49,7 +49,7 @@ let state = 'lobby', pausedFrom = 'play';   // lobby = the playable start scene 
 let mode = 'solo', winner = -1;
 let playerCount = 1;            // players on this keyboard: 1, or 2 once player 2 has joined in the lobby
 // help: the instructions overlay; mouse position and clicks (for the remaining buttons)
-const ui = { focus: 0, mx: -1, my: -1, mouseMoved: false, click: null, help: false };
+const ui = { focus: 0, mx: -1, my: -1, mouseMoved: false, click: null, help: false, mdown: false, wheel: 0 };
 let foundT = 0;                           // "Match found" screen timer
 
 // Online race wins this session, by player id (so they stay right as people join and leave the room)
