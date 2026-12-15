@@ -265,7 +265,7 @@ function drawPlayer(p) {
   if (p.liftHide) return;   // not on the lift: appears at the start line when it arrives
   if (p.dead) {   // knocked out: the cube spins up and tumbles away (knockOut in js/game.js)
     const a = p.deathAnim;
-    if (!a || a.t > 3) return;   // (the shards may still be on screen after the body has fallen out of it)
+    if (!a || a.t > 3) return;   // (the layers may still be on screen after the body has fallen out of it)
     ctx.save();
     ctx.globalAlpha = (p.remote ? OTHERS_ALPHA : 1) * clamp(2.6 - a.t, 0, 1);
     ctx.translate(a.x + p.w / 2, a.y + p.h / 2); ctx.rotate(a.rot);
@@ -279,23 +279,12 @@ function drawPlayer(p) {
       ctx.save(); ctx.globalAlpha = (p.remote ? OTHERS_ALPHA : 1) * clamp(2.6 - a.t, 0, 1);
       ctx.translate(o.x, o.y); ctx.rotate(o.rot); draw(); ctx.restore();
     }
-    // the shards of everything drawn on it: each one its layer, cut to its wedge, flying off on its own
+    // every layer drawn on it, whole, flying off on its own
     for (const o of a.shards || []) {
-      const L = o.L, R = L[3] / 1000 * p.w + 4;
+      const L = o.L;
       ctx.save(); ctx.globalAlpha = (p.remote ? OTHERS_ALPHA : 1) * clamp(2.6 - a.t, 0, 1);
-      // (each shard swells as it flies, cartoon-style, so even small drawings read as they break apart)
-      const k = 1 + (o.grow - 1) * (1 - Math.exp(-a.t * 5)), w = p.w * k, Rk = R * k;
       ctx.translate(o.x, o.y); ctx.rotate(o.rot);
-      const wedge = () => { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, Rk, o.from, o.to); ctx.closePath(); };
-      ctx.save(); wedge(); ctx.clip();
-      drawArtLayer(ctx, [L[0], 0, 0, L[3], L[4], L[5], L[6], L[7]], 0, 0, w);
-      ctx.restore();
-      // a bright crack along the two cut edges
-      ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = Math.max(1, w * 0.04); ctx.lineCap = 'round';
-      const r2 = Math.min(Rk, L[3] / 1000 * w * 0.55);
-      ctx.beginPath();
-      for (const an of [o.from, o.to]) { ctx.moveTo(0, 0); ctx.lineTo(Math.cos(an) * r2, Math.sin(an) * r2); }
-      ctx.stroke();
+      drawArtLayer(ctx, [L[0], 0, 0, L[3], L[4], L[5], L[6], L[7]], 0, 0, p.w);
       ctx.restore();
     }
     return;
