@@ -10,7 +10,9 @@ reset();          // the lobby: the bottom of a new tower
 let last = performance.now();
 function frame(now) {
   // Online games must keep real time (so both computers stay in step), so allow bigger catch-ups
-  const dt = Math.min(net.status === 'playing' ? 0.5 : 0.1, Math.max(0, (now - last) / 1000));
+  const raw = Math.max(0, (now - last) / 1000);
+  netStats(raw);   // frame rate and ping (js/net.js)
+  const dt = Math.min(net.status === 'playing' ? 0.5 : 0.1, raw);
   last = now;
   const n = Math.max(1, Math.ceil(dt / STEP - 1e-6)), h = dt / n;
   for (let i = 0; i < n; i++) {

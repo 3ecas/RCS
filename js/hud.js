@@ -510,6 +510,9 @@ function drawRaceLadder() {
     text(p.name.toUpperCase(), x + 32 + S, cy + F * 0.36, F, p.dark, 'left', 900);
     ctx.restore();
     text(m + 'm', x + RW - 12, cy + F * 0.36, F, PAL.ink, 'right', 900);
+    // a dot for how that computer is doing (green good, orange so-so, red slow frame rate or ping)
+    const st = mine ? (net.status === 'playing' ? myStats() : null) : p.stats;
+    if (st && !p.dead) { ctx.fillStyle = STATS_COL[statsLevel(st)]; ctx.beginPath(); ctx.arc(x + RW + 8, cy, 4, 0, Math.PI * 2); ctx.fill(); }
   });
   ctx.globalAlpha = 1;
 }
@@ -566,7 +569,11 @@ function drawHUD() {
       ctx.restore();
     } else text(height + ' m', W / 2, 70, 46, PAL.ink, 'center', 900);
     if (!VS && GEMS_ON) { drawGemIcon(WALL + 21, 54, 8); text(String(runGems), WALL + 34, 60, 16, '#1f97ab', 'left', 900); }
-    if (net.status === 'playing') text('ONLINE', W - WALL - 72, 42, 12, PAL.inkSoft, 'right', 800);
+    if (net.status === 'playing') {     // ONLINE, and how this computer is doing (frame rate, ping)
+      const st = myStats();
+      text('ONLINE · ' + statsText(st), W - WALL - 72, 42, 12, PAL.inkSoft, 'right', 800);
+      ctx.fillStyle = STATS_COL[statsLevel(st)]; ctx.beginPath(); ctx.arc(W - WALL - 64, 38, 4, 0, Math.PI * 2); ctx.fill();
+    }
     else { keycap('R', W - WALL - 100, 24, 22, PAL.inkSoft, 0.6); drawPauseIcon(W - WALL - 74, 35, 12, PAL.inkSoft); }
     OUTLINE = false; ctx.restore();   // the glow
     if (VS && state !== 'over') drawRaceLadder();

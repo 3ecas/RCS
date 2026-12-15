@@ -172,7 +172,7 @@ setInterval(() => {
 //  - otherwise (everyone in the room scene), when every computer in the room is ready (at least 2).
 // Anyone joining while a race is on waits in the room for the next one.
 const MAX_PLAYERS = 10;
-const PROTOCOL = 29;              // game and server must speak the same version
+const PROTOCOL = 30;              // game and server must speak the same version
 const rooms = [];
 
 const cubesIn = list => list.reduce((n, c) => n + c.colors.length, 0);
@@ -248,6 +248,8 @@ function onMessage(c, text) {
   let m;
   try { m = JSON.parse(text); } catch (e) { return; }
   if (!m || typeof m !== 'object') return;
+  // Ping: sent straight back, so the game can show how long a message takes to the server and back
+  if (m.t === 'ping') { c.send({ t: 'pong', at: typeof m.at === 'number' ? m.at : 0 }); return; }
 
   if (m.t === 'find') {
     // An old copy of the game (e.g. cached by the browser) can't play with the current one

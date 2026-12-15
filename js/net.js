@@ -8,8 +8,8 @@ const SERVER_URL = 'wss://rcs-d5wp.onrender.com/ws';
 // me: which computer we are in the race. roster: every cube's colour, owner and name.
 // room: the shared room (who's in it, who's ready). round: which race in the room this is;
 // sentOver: told the server this race has ended.
-const PROTOCOL = 29;   // must match the server's; an outdated copy of the game is told to refresh
-const net = { ws: null, status: 'off', me: 0, local: 1, roster: null, room: null, round: 0, sentOver: false, sendT: 0, banner: '', bannerT: 0 };
+const PROTOCOL = 30;   // must match the server's; an outdated copy of the game is told to refresh
+const net = { fps: 60, ping: 0, pingT: 0, ws: null, status: 'off', me: 0, local: 1, roster: null, room: null, round: 0, sentOver: false, sendT: 0, banner: '', bannerT: 0 };
 
 function netUrl() {
   const h = location.hostname;
@@ -61,7 +61,7 @@ function connectOnce() {
   const colors = [], looks = [];
   for (let k = 0; k < net.local; k++) { colors.push(localColor(k)); looks.push(localLook(k)); }
   ws.onopen = () => { opened = true; net.status = 'searching'; netSend({ t: 'find', v: PROTOCOL, colors, looks, name: '', code: net.code || '' }); };
-  ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (err) { return; } onNet(m); };
+  ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (err) { return; } if (m.t === 'pong') { onPong(m); return; } onNet(m); };
   ws.onclose = () => {
     if (net.ws !== ws) return;
     net.ws = null;
@@ -205,6 +205,34 @@ function playersLeft(owner) {
   }
 }
 
+// ---- How well this computer is doing: frames per second, and the time a message takes to the server and back ----
+// (shown to everyone in the room and in races, so a slow computer or connection is easy to spot)
+function netStats(rawDt) {
+  if (rawDt > 0 && rawDt < 1) net.fps += (1 / rawDt - net.fps) * 0.05;          // (smoothed over the last second or so)
+  if (!net.ws || net.ws.readyState !== 1) { net.ping = 0; return; }
+  net.pingT -= rawDt;
+  if (net.pingT > 0) return;
+  net.pingT = 2;
+  netSend({ t: 'ping', at: performance.now() });
+}
+function onPong(m) {
+  const rtt = performance.now() - (+m.at || 0);
+  if (rtt < 0 || rtt > 10000) return;
+  net.ping = net.ping ? net.ping * 0.6 + rtt * 0.4 : rtt;
+}
+// What we tell the others about this computer: [fps, ping in ms]
+const myStats = () => [Math.round(net.fps), Math.round(net.ping)];
+// How good those numbers are: 2 good, 1 so-so, 0 bad
+function statsLevel(n) {
+  if (!n) return -1;
+  const [fps, ping] = n;
+  if (fps >= 50 && (!ping || ping <= 120)) return 2;
+  if (fps >= 30 && (!ping || ping <= 250)) return 1;
+  return 0;
+}
+const STATS_COL = ['#e0446a', '#e39a1c', '#4cb38a'];
+const statsText = n => n ? `${n[0]} fps · ${n[1] ? n[1] + ' ms' : '…'}` : '';
+
 // Data from the other computers
 function onPeer(d) {
   if (!players || net.status !== 'playing') return;
@@ -213,7 +241,7 @@ function onPeer(d) {
       const r = players[s.i];
       if (!r || !r.remote) continue;
       r.net = { x: s.x, y: s.y, vx: s.vx, vy: s.vy, g: s.g, age: 0 };
-      r.face = s.f; r.sq = s.q; r.best = Math.max(r.best, s.b | 0);
+      r.face = s.f; r.sq = s.q; r.best = Math.max(r.best, s.b | 0); if (d.n) r.stats = d.n;
       if (!r.seen) { r.x = s.x; r.y = s.y; r.seen = true; }
     }
   } else if (d.k === 'f') {        // fireball warning (Player 1's computer decides these)
@@ -247,5 +275,5 @@ function netTick(dt) {
   const r1 = v => Math.round(v * 10) / 10;
   const mine = players.filter(q => !q.remote && !q.dead);
   if (!mine.length) return;
-  relay({ k: 's', p: mine.map(p => ({ i: p.i, x: r1(p.x), y: r1(p.y), vx: Math.round(p.vx), vy: Math.round(p.vy), g: p.onGround, f: p.face, q: Math.round(p.sq * 100) / 100, b: p.best })) });
+  relay({ k: 's', p: mine.map(p => ({ i: p.i, x: r1(p.x), y: r1(p.y), vx: Math.round(p.vx), vy: Math.round(p.vy), g: p.onGround, f: p.face, q: Math.round(p.sq * 100) / 100, b: p.best })), n: myStats() });
 }

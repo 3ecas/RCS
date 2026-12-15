@@ -70,7 +70,7 @@ function onRoomPeer(d, from) {
     const r = players.find(p => p.remote && p.uid === from + ':' + s.j);
     if (!r) continue;
     r.net = { x: s.x, y: s.y, vx: s.vx, vy: s.vy, g: s.g, age: 0 };
-    r.face = s.f; r.sq = s.q; r.typing = !!s.w;   // (w: typing in the chat box — js/chat.js shows the three dots)
+    r.face = s.f; r.sq = s.q; r.typing = !!s.w; if (d.n) r.stats = d.n;   // (w: typing in the chat box — js/chat.js shows the three dots)
     if (r.dead) { r.dead = false; r.x = s.x; r.y = s.y; }
   }
 }
@@ -111,7 +111,7 @@ function updateRoom(dt) {
   if (roomSendT <= 0) {
     roomSendT = 1 / 20;
     const r1 = v => Math.round(v * 10) / 10;
-    relay({ k: 'r', p: players.filter(p => !p.remote).map(p => ({ j: p.slot, x: r1(p.x), y: r1(p.y), vx: Math.round(p.vx), vy: Math.round(p.vy), g: p.onGround, f: p.face, q: Math.round(p.sq * 100) / 100, w: !p.slot && chatOpen() ? 1 : 0 })) });
+    relay({ k: 'r', p: players.filter(p => !p.remote).map(p => ({ j: p.slot, x: r1(p.x), y: r1(p.y), vx: Math.round(p.vx), vy: Math.round(p.vy), g: p.onGround, f: p.face, q: Math.round(p.sq * 100) / 100, w: !p.slot && chatOpen() ? 1 : 0 })), n: myStats() });
   }
 }
 
@@ -147,6 +147,14 @@ function drawRoomHUD() {
       const nm = j === 0 && m.name ? m.name : COLORS[ci].name;
       const tagTxt = m.racing ? '  racing' : m.ready ? '  ✓' : '';
       text(nm + (k === R.me ? ' (you)' : '') + tagTxt, x + 28, y + 13, 14, m.ready ? PAL.good : PAL.ink, 'left', 800);
+      // this computer's frame rate and ping (each computer once, on its first cube's line)
+      const st = j ? null : k === R.me ? myStats() : (players.find(p => p.remote && p.uid === m.id + ':0') || {}).stats;
+      if (st) {
+        ctx.font = `800 14px ${FONT}`;
+        const nx = x + 28 + ctx.measureText(nm + (k === R.me ? ' (you)' : '') + tagTxt).width + 12;
+        ctx.fillStyle = STATS_COL[statsLevel(st)]; ctx.beginPath(); ctx.arc(nx + 4, y + 8, 4, 0, Math.PI * 2); ctx.fill();
+        text(statsText(st), nx + 13, y + 13, 12, PAL.inkSoft, 'left', 800);
+      }
     }));
   }
   ctx.restore();
