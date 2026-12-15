@@ -502,6 +502,26 @@ function knockOut(p) {
   const fly = (dx, dy, vx, vy) => ({ x: x + dx, y: y + dy, vx, vy, rot: 0, vr: rand(-14, 14) });
   if (p.look && p.look.h) p.deathAnim.hat = fly(0, -p.h / 2, rand(-220, 220), -980);
   if (p.look && WORN_FACES.includes(p.look.f)) p.deathAnim.shades = fly(0, -p.h * 0.14 + 3, (Math.random() < 0.5 ? -1 : 1) * rand(160, 260), -620);
+  // Everything drawn on it (Cube Studio layers) shatters: each layer breaks into a few wedge-shaped shards that
+  // fly off from where they were, each its own way, spinning — with a puff of that layer's colour
+  p.deathAnim.shards = [];
+  const art = (p.look && p.look.a) || [], cx0 = x - p.w / 2, cy0 = y - p.h / 2;
+  for (const L of art) {
+    const lx = cx0 + L[1] / 1000 * p.w, ly = cy0 + L[2] / 1000 * p.w, col = ART_COLORS[L[5]] || '#ffffff';
+    const n = 2 + Math.floor(Math.random() * 3), a0 = rand(0, Math.PI * 2);
+    let from = a0;
+    for (let k = 0; k < n; k++) {
+      const to = k === n - 1 ? a0 + Math.PI * 2 : from + (Math.PI * 2 / n) * rand(0.7, 1.3);
+      const mid = (from + to) / 2, out = rand(160, 380), away = Math.atan2(ly - y, lx - x);
+      // flies out along its own wedge, pushed away from the cube's middle, and up
+      p.deathAnim.shards.push({ L, from, to, x: lx, y: ly,
+        vx: Math.cos(mid) * out * 0.7 + Math.cos(away) * rand(60, 200) + rand(-80, 80),
+        vy: Math.sin(mid) * out * 0.7 + Math.sin(away) * rand(40, 140) - rand(380, 720),
+        rot: 0, vr: rand(-12, 12), grow: rand(1.6, 2.4) });
+      from = to;
+    }
+    burst(lx, ly, 6, col, 260, 0.6, 5);
+  }
 }
 function updateDeaths(dt) {
   if (!players) return;
@@ -510,6 +530,7 @@ function updateDeaths(dt) {
     if (!a || a.t > 3) continue;
     a.t += dt;
     for (const o of [a, a.hat, a.shades]) if (o) { o.vy += GRAV * 0.75 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.rot += o.vr * dt; }
+    for (const o of a.shards || []) { o.vy += GRAV * 0.45 * dt; o.vx *= 1 - 0.6 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.rot += o.vr * dt; }   // (shards: floatier, so you can see them go)
   }
 }
 
