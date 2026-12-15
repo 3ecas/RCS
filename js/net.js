@@ -4,7 +4,7 @@
 // Where the online server lives. When the game is opened from the Render server itself (or a test
 // server on this computer) it connects back to that address; everywhere else — GitHub Pages, or
 // index.html opened from disk — it connects to SERVER_URL.
-const SERVER_URL = 'wss://rcs-d5wp.onrender.com/ws';
+const SERVER_URL = 'wss://top-hop.onrender.com/ws';   // (the server in Frankfurt, close to players in Europe)
 // me: which computer we are in the race. roster: every cube's colour, owner and name.
 // room: the shared room (who's in it, who's ready). round: which race in the room this is;
 // sentOver: told the server this race has ended.
